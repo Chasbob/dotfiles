@@ -12,9 +12,15 @@ search_cmd="$ec2_search ; $ssm_search"
 if [ "$#" -eq 1 ]; then
   target_id="$1"
 elif [ "$#" -eq 0 ]; then
-  target="$(eval $search_cmd | jq -c '.[]' | fzf | jq -r -c)"
-  echo "${target}" | jq
-  target_id="$(echo $target | jq -r .InstanceId)"
+  target="$(eval "$search_cmd" | jq -sc '
+    (.[0] // []) as $ec2
+    | (.[1] // []) as $ssm
+    | ($ec2 | map(.InstanceId)) as $seen
+    | ($ec2 + ($ssm | map(select(.InstanceId as $id | ($seen | index($id)) | not))))
+    | .[]
+  ' | fzf | jq -r -c)"
+  echo "$target" | jq
+  target_id="$(echo "$target" | jq -r .InstanceId)"
 fi
 echo "aws --region $region --profile $profile ssm start-session --target $target_id"
 aws --region $region --profile $profile ssm start-session --target $target_id

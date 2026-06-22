@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [ "$#" -lt 2 ] || [ "$#" -gt 3 ]; then
+  echo "usage: $(basename "$0") LOCAL_PORT REMOTE_PORT [TARGET_ID]" >&2
+  exit 1
+fi
+
+LOCAL_PORT="$1"
+REMOTE_PORT="$2"
+ec2_query='Reservations[].Instances[].{InstanceId:InstanceId,NAME:Tags[?Key==`Name`].Value[]|[0],IP:NetworkInterfaces[].PrivateIpAddresses[].PrivateIpAddress[]|[0]}'
+ec2_filter='Name=instance-state-name,Values=[running]'
+ssm_filter='InstanceInformationList[].{InstanceId:InstanceId,NAME:ComputerName,IP:IPAddress}'
+regions="eu-west-1 eu-central-1 eu-west-2 us-east-2 eu-north-1 us-west-2 ap-southeast-2 ap-northeast-1"
+region=${AWS_REGION:-$(echo $regions | tr ' ' '\n' | fzf)}
+profile=${AWS_PROFILE:-$(aws configure list-profiles | fzf)}
+ec2_search="aws --region $region --profile $profile ec2 describe-instances --filters '$ec2_filter' --query '$ec2_query' --output json"
+ssm_search="aws --region $region --profile $profile ssm describe-instance-information --query '$ssm_filter' --output json"
+search_cmd="$ec2_search ; $ssm_search"
+if [ "$#" -eq 3 ]; then
+  target_id="$3"
+else
+  target="$(eval "$search_cmd" | jq -sc '
+    (.[0] // []) as $ec2
+    | (.[1] // []) as $ssm
+    | ($ec2 | map(.InstanceId)) as $seen
+    | ($ec2 + ($ssm | map(select(.InstanceId as $id | ($seen | index($id)) | not))))
+    | .[]
+  ' | fzf | jq -r -c)"
+  echo "$target" | jq
+  target_id="$(echo "$target" | jq -r .InstanceId)"
+fi
+
+echo "aws --region $region --profile $profile ssm start-session --target $target_id --document-name AWS-StartPortForwardingSession --parameters portNumber=$REMOTE_PORT,localPortNumber=$LOCAL_PORT"
+exec aws --region "$region" --profile "$profile" ssm start-session \
+  --target "$target_id" \
+  --document-name AWS-StartPortForwardingSession \
+  --parameters "portNumber=$REMOTE_PORT,localPortNumber=$LOCAL_PORT"
