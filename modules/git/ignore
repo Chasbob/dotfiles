@@ -23,3 +23,5 @@ cloud.tf
 **/.claude/settings.local.json
 .claude/worktrees
 /.codex
+
+**/.claude/.cc-writes/

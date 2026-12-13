@@ -8,6 +8,8 @@ export DOTDIR="$XDG_CONFIG_HOME/dotfiles"
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgreprc"
 
+export PATH="/opt/homebrew/bin:$PATH"
+
 # export HISTORY_IGNORE="(ls|cd|pwd|exit|sudo reboot|history|cd -|cd ..)"
 export HISTORY_SUBSTRING_SEARCH_PREFIXED='yes'
 
