@@ -1,0 +1,136 @@
+[bootstrap.packages]
+"brew:wget" = { os = ["macos/arm64"] }
+"brew:btop" = { os = ["macos/arm64"] }
+"brew:ncdu" = { os = ["macos/arm64"] }
+"brew-cask:kitty" = { os = ["macos/arm64"] }
+"brew-cask:spotify" = { os = ["macos/arm64"] }
+"brew-cask:jetbrains-toolbox" = { os = ["macos/arm64"] }
+"brew-cask:omnidisksweeper" = { os = ["macos/arm64"] }
+
+[tools]
+act = "latest"
+age = "latest"
+aws-cli = { version = "2.34.37", symlink_bins = "true" }
+bat = "latest"
+bun = "latest"
+"cargo:procs" = "latest"
+ccache = "latest"
+chromedriver = "latest"
+claude-code = "latest"
+cloudflared = "latest"
+cmake = "3.31.7"
+conan = "latest"
+delta = "latest"
+dive = "latest"
+eza = "latest"
+fd = "latest"
+flux2 = "latest"
+fnox = "latest"
+fzf = "latest"
+gh = "latest"
+go = "latest"
+granted = "latest"
+hatch = "latest"
+hexyl = "latest"
+httpie-go = "latest"
+java = "latest"
+jq = "latest"
+just = "latest"
+jwt = "latest"
+mkcert = "latest"
+mold = { version = "latest", os = ["linux"] }
+neovim = "latest"
+ninja = "latest"
+node = "lts"
+oh-my-posh = "latest"
+ollama = "latest"
+pandoc = "latest"
+pipx = "latest"
+pnpm = "latest"
+poetry = "latest"
+pre-commit = "latest"
+prettier = "3"
+python = ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+rclone = "latest"
+ripgrep = "latest"
+ruff = "latest"
+rust = "latest"
+shellcheck = "latest"
+sqlite = "latest"
+terraform = "latest"
+terraform-docs = "0.21.0"
+terragrunt = "latest"
+tflint = "latest"
+tlrc = "latest"
+upx = { version = "latest", os = ["linux"] }
+usage = "latest"
+uv = "latest"
+yarn = "latest"
+yq = "latest"
+
+[settings]
+experimental = false
+idiomatic_version_file_enable_tools = ["python"]
+
+[settings.dotfiles]
+root = "~/.config/dotfiles"
+
+[settings.github]
+use_git_credentials = true
+
+# ---------------------------------------------------------------------------
+# Dotfiles, stow style: each top-level directory of this repo is a package
+# whose tree mirrors ~ (`dot-` prefixes become `.`). Files are linked one by
+# one; `entries` with mode = "symlink" link a directory whole, for directories
+# you add files to in place.
+#
+#   mise dot status            what is out of date
+#   mise dot apply [--prune]   deploy (prune removes links to deleted files)
+# ---------------------------------------------------------------------------
+
+[dotfile_groups.aws]
+dot_prefix = true
+
+[dotfile_groups.gh]
+dot_prefix = true
+
+[dotfile_groups.git]
+dot_prefix = true
+
+[dotfile_groups.kitty]
+dot_prefix = true
+exclude = ["dot-config/kitty/*.py"] # never deployed by the old installer
+[dotfile_groups.kitty.entries]
+"~/.config/kitty/themes" = { mode = "symlink" }
+
+[dotfile_groups.nvim]
+dot_prefix = true
+exclude = ["dot-config/nvim/plugin"] # never deployed by the old installer
+[dotfile_groups.nvim.entries]
+"~/.config/nvim/lua" = { mode = "symlink" }
+
+[dotfile_groups.ripgrep]
+dot_prefix = true
+
+[dotfile_groups.scripts]
+dot_prefix = true
+[dotfile_groups.scripts.entries]
+"~/.local/work-bin" = { mode = "symlink" }
+
+[dotfile_groups.tmux]
+dot_prefix = true
+
+[dotfile_groups.zsh]
+dot_prefix = true
+[dotfile_groups.zsh.entries]
+"~/.config/zsh/funcs" = { mode = "symlink" }
+"~/.config/zsh/ffuncs" = { mode = "symlink" }
+"~/.config/zsh/bin" = { mode = "symlink" }
+
+[dotfiles]
+# This repo is mise's global config dir, so this file is the global config.
+"~/.config/mise" = { source = "~/.config/dotfiles" }
+
+# Replaces the old git submodule
+[bootstrap.repos."~/.config/kitty/kitten-search"]
+url = "https://github.com/trygveaa/kitty-kitten-search.git"
