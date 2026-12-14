@@ -10,8 +10,8 @@
 
 [user]
   signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIj/9puR4Q8kgLJsG0UHxaxljVubUD/PjaDOYZM8s4b5
-  name  = Charles de Freitas
-  email = charles.defreitas@risqcapital.com
+  name  = Charlie de Freitas
+  email = me@chasbob.dev
 
 [core]
 	pager = delta
