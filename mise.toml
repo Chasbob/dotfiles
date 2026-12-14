@@ -78,58 +78,12 @@ root = "~/.config/dotfiles"
 [settings.github]
 use_git_credentials = true
 
-# ---------------------------------------------------------------------------
-# Dotfiles, stow style: each top-level directory of this repo is a package
-# whose tree mirrors ~ (`dot-` prefixes become `.`). Files are linked one by
-# one; `entries` with mode = "symlink" link a directory whole, for directories
-# you add files to in place.
-#
-#   mise dot status            what is out of date
-#   mise dot apply [--prune]   deploy (prune removes links to deleted files)
-# ---------------------------------------------------------------------------
-
-[dotfile_groups.aws]
-dot_prefix = true
-
-[dotfile_groups.gh]
-dot_prefix = true
-
-[dotfile_groups.git]
-dot_prefix = true
-
-[dotfile_groups.kitty]
-dot_prefix = true
-exclude = ["dot-config/kitty/*.py"] # never deployed by the old installer
-[dotfile_groups.kitty.entries]
-"~/.config/kitty/themes" = { mode = "symlink" }
-
-[dotfile_groups.nvim]
-dot_prefix = true
-exclude = ["dot-config/nvim/plugin"] # never deployed by the old installer
-[dotfile_groups.nvim.entries]
-"~/.config/nvim/lua" = { mode = "symlink" }
-
-[dotfile_groups.ripgrep]
-dot_prefix = true
-
-[dotfile_groups.scripts]
-dot_prefix = true
-[dotfile_groups.scripts.entries]
-"~/.local/work-bin" = { mode = "symlink" }
-
-[dotfile_groups.tmux]
-dot_prefix = true
-
-[dotfile_groups.zsh]
-dot_prefix = true
-[dotfile_groups.zsh.entries]
-"~/.config/zsh/funcs" = { mode = "symlink" }
-"~/.config/zsh/ffuncs" = { mode = "symlink" }
-"~/.config/zsh/bin" = { mode = "symlink" }
-
 [dotfiles]
-# This repo is mise's global config dir, so this file is the global config.
-"~/.config/mise" = { source = "~/.config/dotfiles" }
+"~" = { source = "home", mode = "symlink-each", dot_prefix = true, exclude = [
+  "README.md",
+  "dot-config/kitty/*.py",  # never deployed by the old installer
+  "dot-config/nvim/plugin", # never deployed by the old installer
+] }
 
 # Replaces the old git submodule
 [bootstrap.repos."~/.config/kitty/kitten-search"]
