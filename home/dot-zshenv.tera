@@ -4,7 +4,7 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
 
-export DOTDIR="$XDG_CONFIG_HOME/dotfiles"
+export DOTDIR="{{ exec(command="mise settings get dotfiles.root") | replace(from="~", to="$HOME") }}"
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgreprc"
 
@@ -12,7 +12,6 @@ export PATH="/opt/homebrew/bin:$PATH"
 
 # export HISTORY_IGNORE="(ls|cd|pwd|exit|sudo reboot|history|cd -|cd ..)"
 export HISTORY_SUBSTRING_SEARCH_PREFIXED='yes'
-
 
 export ZSH_CACHE_DIR="$XDG_CACHE_HOME/zsh"
 
@@ -45,7 +44,11 @@ export QT_QPA_PLATFORMTHEME=qt5ct
 export KUBECONFIG=$XDG_CONFIG_HOME/kube/kube.config
 export NeovideMultiGrid='true'
 
+{% if os() == "macos" -%}
+export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+{%- else -%}
 export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+{%- endif %}
 
 export EMOJI_CLI_USE_EMOJI=true
 

@@ -81,9 +81,14 @@ use_git_credentials = true
 [dotfiles]
 "~" = { source = "home", mode = "symlink-each", dot_prefix = true, exclude = [
   "README.md",
+  "dot-zshenv.tera",        # rendered by the template entries below
+  "dot-config/git/config.tera",
   "dot-config/kitty/*.py",  # never deployed by the old installer
   "dot-config/nvim/plugin", # never deployed by the old installer
 ] }
+
+"~/.zshenv" = { source = "home/dot-zshenv.tera", mode = "template" }
+"~/.config/git/config" = { source = "home/dot-config/git/config.tera", mode = "template" }
 
 # Replaces the old git submodule
 [bootstrap.repos."~/.config/kitty/kitten-search"]
