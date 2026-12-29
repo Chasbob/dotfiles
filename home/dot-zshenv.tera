@@ -8,7 +8,10 @@ export DOTDIR="{{ exec(command="mise settings get dotfiles.root") | replace(from
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgreprc"
 
-export PATH="/opt/homebrew/bin:$PATH"
+{% if os() == "macos" -%}
+export PATH="{{ system_brew_prefix }}/bin:$PATH"
+export PATH="{{ system_brew_prefix }}/opt/gnu-sed/libexec/gnubin:$PATH"
+{%- endif %}
 
 # export HISTORY_IGNORE="(ls|cd|pwd|exit|sudo reboot|history|cd -|cd ..)"
 export HISTORY_SUBSTRING_SEARCH_PREFIXED='yes'
@@ -36,10 +39,12 @@ export COMPOSE_DOCKER_CLI_BUILD=1
 
 export ASDF_DATA_DIR=$XDG_CONFIG_HOME/asdf
 
+{% if os() != "macos" -%}
 export JAVA_HOME=/usr/lib/jvm/default
 export JDK_HOME=/usr/lib/jvm/default
 
 export QT_QPA_PLATFORMTHEME=qt5ct
+{%- endif %}
 
 export KUBECONFIG=$XDG_CONFIG_HOME/kube/kube.config
 export NeovideMultiGrid='true'

@@ -76,10 +76,6 @@ PATH=$HOME/go/bin:$PATH
 PATH=$PATH:$HOME/.local/bin
 PATH=$PATH:$HOME/.local/share/JetBrains/Toolbox/scripts
 
-if [[ $OSTYPE == darwin* ]]; then
-  PATH="/usr/local/opt/gnu-sed/libexec/gnubin:$PATH"
-fi
-
 export PATH
 
 source "$ZDOTDIR/aliases"
