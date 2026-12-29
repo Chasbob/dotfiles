@@ -6,6 +6,9 @@
 "brew-cask:spotify" = { os = ["macos/arm64"] }
 "brew-cask:jetbrains-toolbox" = { os = ["macos/arm64"] }
 "brew-cask:omnidisksweeper" = { os = ["macos/arm64"] }
+"brew-cask:surge-xt" = { os = ["macos/arm64"] }
+"brew-cask:onyx" = { os = ["macos/arm64"] }
+"brew-cask:unsloth" = { os = ["macos/arm64"] }
 
 [tools]
 act = "latest"
@@ -19,11 +22,14 @@ chromedriver = "latest"
 claude-code = "latest"
 cloudflared = "latest"
 cmake = "3.31.7"
+codex = "latest"
 conan = "latest"
 delta = "latest"
+deno = "latest"
 dive = "latest"
 eza = "latest"
 fd = "latest"
+ffmpeg = "latest"
 flux2 = "latest"
 fnox = "latest"
 fzf = "latest"
@@ -37,6 +43,7 @@ java = "latest"
 jq = "latest"
 just = "latest"
 jwt = "latest"
+"llama.cpp" = "latest"
 mkcert = "latest"
 mold = { version = "latest", os = ["linux"] }
 neovim = "latest"
@@ -44,13 +51,15 @@ ninja = "latest"
 node = "lts"
 oh-my-posh = "latest"
 ollama = "latest"
+opencode = "latest"
 pandoc = "latest"
 pipx = "latest"
 pnpm = "latest"
 poetry = "latest"
 pre-commit = "latest"
 prettier = "3"
-python = ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
+"pypi:spotdl" = "latest"
+python = ["3.15", "3.14", "3.13", "3.12", "3.11", "3.10"]
 rclone = "latest"
 ripgrep = "latest"
 ruff = "latest"
@@ -62,6 +71,7 @@ terraform-docs = "0.21.0"
 terragrunt = "latest"
 tflint = "latest"
 tlrc = "latest"
+tmux = "latest"
 upx = { version = "latest", os = ["linux"] }
 usage = "latest"
 uv = "latest"
